@@ -196,15 +196,13 @@ input,textarea{user-select:text;-webkit-user-select:text}
   animation:pageIn 1.2s 1.5s ease both}
 /* 落款印章 */
 #finale .seal{position:absolute;right:26px;bottom:calc(28px + env(safe-area-inset-bottom));
-  width:40px;height:40px;border-radius:6px;transform:rotate(3deg);
+  width:40px;height:44px;border-radius:6px;transform:rotate(3deg);
   background:linear-gradient(150deg,#c2453a 0%,#a03029 100%);
   box-shadow:0 2px 12px rgba(0,0,0,.4), inset 0 0 0 2px rgba(246,232,220,.14);
-  display:flex;align-items:center;justify-content:center;opacity:.92;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;opacity:.92;
   animation:sealIn 1.4s 2.4s ease both}
 @keyframes sealIn{from{opacity:0;transform:rotate(3deg) translateY(10px)}to{opacity:.92;transform:rotate(3deg) translateY(0)}}
-#finale .seal span{font-family:var(--font-kai);color:#f6e8dc;font-size:15px;
-  writing-mode:vertical-rl;letter-spacing:.1em;font-weight:600;line-height:1}
-@supports not (writing-mode:vertical-rl){ #finale .seal span{writing-mode:horizontal-tb} }
+#finale .seal span{font-family:var(--font-kai);color:#f6e8dc;font-size:15px;line-height:1;font-weight:600}
 
 /* ================= 动效减弱 ================= */
 @media (prefers-reduced-motion: reduce){
@@ -275,7 +273,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
     <button class="ghost-btn" id="btn-back-scene">再看看灯火</button>
     <button class="ghost-btn" id="btn-share">送出这份安静</button>
   </div>
-  <div class="seal" aria-label="大卡 设计"><span>大卡</span></div>
+  <div class="seal" aria-label="大卡 设计"><span>大</span><span>卡</span></div>
 </div>
 
 <!-- ============ 文化小注 ============ -->

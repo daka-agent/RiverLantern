@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,maximum-scale=1">
+<meta name="description" content="中元节，为想念的人点一盏河灯。灯在水上，人在心上。">
+<title>一盏河灯</title>
+<!-- 百度统计（失败静默，不影响离线使用） -->
+<script>
+var _hmt = _hmt || [];
+(function(){
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?a1aecc6ee2c7dd86c83b61065695e361";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<style>
+/* ================= 基础 ================= */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  width:100vw;height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:#c9d6e8;overflow:hidden;user-select:none;-webkit-user-select:none;
+  background:linear-gradient(180deg,#0b1526 0%,#132a45 46%,#0a1a30 78%,#081420 100%);
+}
+@supports (height:100dvh){ body{height:100dvh} }
+input,textarea{user-select:text;-webkit-user-select:text}
+
+.page{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center}
+.page.active{display:flex;animation:pageIn .7s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ================= 水面通用 ================= */
+.water{position:absolute;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden}
+.wave{position:absolute;left:-60%;width:220%;height:90px;bottom:-30px;border-radius:45%;
+  background:radial-gradient(ellipse at 50% 100%,rgba(120,160,200,.13),rgba(120,160,200,0) 70%)}
+.wave.w1{animation:waveMove 10s ease-in-out infinite alternate}
+.wave.w2{bottom:-14px;height:70px;animation:waveMove 8s ease-in-out infinite alternate-reverse}
+.wave.w3{bottom:-2px;height:52px;opacity:.8;animation:waveMove 6.5s ease-in-out infinite alternate}
+@keyframes waveMove{from{transform:translateX(-3%) }to{transform:translateX(3%)}}
+
+/* ================= 题记页 ================= */
+#intro-page{justify-content:flex-end;padding-bottom:16vh;text-align:center}
+.amb-lights{position:absolute;inset:0;pointer-events:none}
+.amb-light{position:absolute;border-radius:50%;width:10px;height:10px;
+  background:radial-gradient(circle,rgba(255,190,110,.85),rgba(255,170,80,0) 70%);
+  filter:blur(2px);animation:ambFloat 7s ease-in-out infinite alternate}
+.amb-light:nth-child(1){left:18%;top:52%;animation-delay:-1s}
+.amb-light:nth-child(2){left:72%;top:46%;width:7px;height:7px;animation-delay:-3.4s}
+.amb-light:nth-child(3){left:47%;top:58%;width:8px;height:8px;animation-delay:-5.2s}
+@keyframes ambFloat{from{opacity:.35;transform:translateY(0)}to{opacity:.75;transform:translateY(-5px)}}
+
+.intro-kicker{font-size:13px;letter-spacing:.42em;text-indent:.42em;color:#7d93b5;margin-bottom:14px}
+.intro-title{font-size:clamp(34px,9vw,52px);letter-spacing:.24em;text-indent:.24em;
+  color:#f3e2c8;font-weight:600;margin-bottom:26px;text-shadow:0 0 24px rgba(255,179,107,.25)}
+.intro-text{font-size:clamp(15px,4vw,17px);line-height:2.1;color:#c9d6e8;max-width:82%;
+  font-family:"STSong","SimSun","Songti SC",serif}
+.intro-text .em{color:#ffb36b}
+
+.btn{display:inline-block;border:1px solid rgba(255,179,107,.55);background:rgba(255,179,107,.09);
+  color:#ffb36b;font-size:16px;letter-spacing:.28em;text-indent:.28em;
+  padding:13px 38px;border-radius:999px;margin-top:34px;cursor:pointer;
+  transition:background .25s,transform .25s}
+.btn:active{background:rgba(255,179,107,.22);transform:scale(.96)}
+
+.intro-note{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:11px;color:#5f7396;cursor:pointer}
+.intro-note u{text-decoration:none;border-bottom:1px dotted #5f7396}
+
+/* ================= 文化小注弹层 ================= */
+.modal{position:absolute;inset:0;background:rgba(5,10,20,.78);display:none;z-index:60;
+  align-items:center;justify-content:center;padding:28px}
+.modal.show{display:flex;animation:fadeIn .35s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-card{width:min(420px,92vw);background:linear-gradient(180deg,#101f36,#0c1728);
+  border:1px solid rgba(120,160,200,.22);border-radius:14px;padding:26px 24px;
+  animation:pageIn .4s ease both}
+.modal-card h3{font-size:16px;color:#ffb36b;letter-spacing:.14em;font-weight:600;margin-bottom:14px}
+.modal-card p{font-size:13.5px;line-height:2;color:#a9bad4;margin-bottom:8px}
+.modal-card .close{display:block;margin:16px auto 0;border:1px solid rgba(169,186,212,.4);
+  background:none;color:#a9bad4;font-size:13px;letter-spacing:.2em;text-indent:.2em;
+  padding:8px 30px;border-radius:999px;cursor:pointer}
+
+/* ================= 写灯语页 ================= */
+#write-page{padding:24px}
+.write-card{width:min(420px,92vw);background:rgba(13,26,45,.82);
+  border:1px solid rgba(120,160,200,.2);border-radius:16px;padding:30px 26px 26px;
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.write-card h2{font-size:18px;color:#f3e2c8;letter-spacing:.3em;text-indent:.3em;
+  text-align:center;margin-bottom:24px;font-weight:600}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:12px;color:#7d93b5;letter-spacing:.12em;margin-bottom:8px}
+.field input{width:100%;background:rgba(10,20,36,.7);border:1px solid rgba(120,160,200,.28);
+  border-radius:10px;color:#e8eef7;font-size:16px;padding:12px 14px;outline:none;
+  transition:border-color .25s}
+.field input:focus{border-color:rgba(255,179,107,.6)}
+.field input::placeholder{color:#546a8c}
+.field .count{float:right;color:#546a8c}
+.write-hint{font-size:12px;color:#5f7396;line-height:1.9;margin:2px 0 20px}
+.write-actions{display:flex;align-items:center;justify-content:center;gap:18px}
+.link-btn{background:none;border:none;color:#5f7396;font-size:13px;cursor:pointer;letter-spacing:.1em}
+.link-btn:active{color:#a9bad4}
+
+/* ================= 江面页 ================= */
+#scene-page{justify-content:flex-end}
+#river{position:absolute;inset:0;overflow:hidden}
+#river .hint-top{position:absolute;top:calc(14px + env(safe-area-inset-top));left:0;right:0;
+  text-align:center;font-size:12px;letter-spacing:.3em;text-indent:.3em;color:#5f7396;pointer-events:none}
+
+#sound-btn{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:30;
+  width:34px;height:34px;border-radius:50%;border:1px solid rgba(120,160,200,.3);
+  background:rgba(13,26,45,.6);color:#7d93b5;font-size:15px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center}
+#sound-btn.off{color:#3d4f6e;text-decoration:line-through}
+
+/* --- 河灯本体 --- */
+.lantern{position:absolute;transform:translate(-50%,-88%);cursor:pointer;z-index:5}
+.l-body{position:relative;width:46px;height:40px;transform-origin:50% 96%;animation:sway 3.6s ease-in-out infinite alternate}
+@keyframes sway{
+  from{transform:rotate(-2.1deg)}
+  to{transform:rotate(2.1deg)}
+}
+.l-glow{position:absolute;left:50%;top:38%;width:120px;height:120px;transform:translate(-50%,-50%);
+  border-radius:50%;background:radial-gradient(circle,rgba(255,170,80,.5),rgba(255,170,80,0) 65%);
+  animation:breathe 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{0%,100%{opacity:.65}50%{opacity:1}}
+.l-base{position:absolute;left:50%;bottom:0;width:44px;height:17px;transform:translateX(-50%);
+  border-radius:50%/62%;
+  background:linear-gradient(180deg,#e8975a,#c96f3a 55%,#a4582c);
+  box-shadow:-17px 3px 0 -1px rgba(222,140,86,.72),
+             17px 3px 0 -1px rgba(198,108,58,.72),
+             -25px 6px 0 -3px rgba(198,108,58,.48),
+             25px 6px 0 -3px rgba(170,88,48,.48),
+             -31px 9px 0 -5px rgba(170,88,48,.32),
+             31px 9px 0 -5px rgba(148,76,42,.32)}
+.l-flame{position:absolute;left:50%;bottom:13px;width:9px;height:13px;transform:translateX(-50%);
+  border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+  background:radial-gradient(circle at 50% 68%,#fff6e0 0%,#ffd9a0 42%,#ff9a3d 78%,rgba(255,120,40,0) 100%);
+  filter:blur(.6px);animation:flick 1.7s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:translateX(-50%) scale(1)}35%{transform:translateX(-52%) scale(.92,1.08)}70%{transform:translateX(-48%) scale(1.05,.95)}}
+.l-reflection{position:absolute;left:50%;bottom:-16px;width:40px;height:12px;transform:translateX(-50%);
+  border-radius:50%;background:radial-gradient(ellipse,rgba(255,170,80,.35),rgba(255,170,80,0) 70%);
+  filter:blur(2px)}
+
+/* 点亮绽放 */
+.lantern.blooming .l-glow{animation:bloom .7s ease-out both, breathe 3.2s ease-in-out .7s infinite}
+@keyframes bloom{from{transform:translate(-50%,-50%) scale(.15);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+
+/* 漂流过渡：位置与缩放均可动画 */
+.lantern.drifting{transition:left 4.2s ease-in-out,top 4.2s ease-in-out,transform 4.2s ease-in-out,opacity 4.2s ease-in-out}
+
+/* 波纹 */
+.ripple{position:absolute;border-radius:50%;border:1.5px solid rgba(180,210,240,.55);
+  transform:translate(-50%,-50%);pointer-events:none;animation:rip 1.5s ease-out both}
+@keyframes rip{from{width:20px;height:8px;opacity:.9}to{width:150px;height:52px;opacity:0}}
+
+/* 灯语气泡 */
+.bubble{position:absolute;z-index:40;transform:translate(-50%,-120%);pointer-events:none;
+  background:rgba(13,26,45,.92);border:1px solid rgba(255,179,107,.35);
+  border-radius:12px;padding:10px 16px;max-width:74vw;text-align:center;
+  font-family:"STSong","SimSun","Songti SC",serif;
+  animation:bub 2.8s ease both}
+.bubble .b-to{font-size:13px;color:#ffb36b;letter-spacing:.1em;margin-bottom:3px}
+.bubble .b-msg{font-size:14px;color:#e8eef7;line-height:1.7}
+@keyframes bub{0%{opacity:0;transform:translate(-50%,-110%)}10%{opacity:1;transform:translate(-50%,-120%)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-126%)}}
+
+/* 江面底部操作 */
+.scene-actions{position:relative;z-index:20;display:flex;align-items:center;gap:16px;
+  padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.ghost-btn{border:1px solid rgba(169,186,212,.35);background:rgba(13,26,45,.55);color:#a9bad4;
+  font-size:14px;letter-spacing:.24em;text-indent:.24em;padding:11px 26px;border-radius:999px;cursor:pointer}
+.ghost-btn:active{background:rgba(169,186,212,.18)}
+
+/* ================= 收束幕 ================= */
+#finale{position:absolute;inset:0;z-index:70;display:none;align-items:center;justify-content:center;
+  flex-direction:column;text-align:center;background:rgba(5,10,20,.9);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#finale.show{display:flex;animation:fadeIn 1.2s ease both}
+#finale .f-main{font-family:"STSong","SimSun","Songti SC",serif;
+  font-size:clamp(19px,5.4vw,25px);line-height:2.3;color:#f3e2c8;letter-spacing:.14em;
+  animation:pageIn 1.6s .4s ease both}
+#finale .f-sub{margin-top:26px;font-size:12px;letter-spacing:.5em;text-indent:.5em;color:#5f7396;
+  animation:pageIn 1.6s 1s ease both}
+#finale .f-actions{margin-top:44px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  animation:pageIn 1.2s 1.5s ease both}
+
+/* ================= 动效减弱 ================= */
+@media (prefers-reduced-motion: reduce){
+  .l-body,.l-flame,.l-glow,.wave,.amb-light{animation:none !important}
+  .lantern.drifting{transition:opacity .6s ease}
+}
+
+@media (max-width:375px){
+  .write-card{padding:26px 20px 22px}
+  .btn{padding:12px 32px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 第一幕 · 题记 ============ -->
+<div class="page active" id="intro-page">
+  <div class="water"><div class="wave w1"></div><div class="wave w2"></div><div class="wave w3"></div></div>
+  <div class="amb-lights" id="amb-lights">
+    <div class="amb-light"></div><div class="amb-light"></div><div class="amb-light"></div>
+  </div>
+  <div class="intro-kicker">农历七月十五 · 中元</div>
+  <h1 class="intro-title">一盏河灯</h1>
+  <p class="intro-text">想念不说出口，<br>就点亮一盏灯吧。<br>灯在水上漂远，<span class="em">话就送到心上</span>。</p>
+  <div class="btn" id="btn-start">点一盏灯</div>
+  <div class="intro-note" id="btn-culture">中元节 · 盂兰盆节 —— 不是“鬼节”，而是<u>记得的日子</u></div>
+</div>
+
+<!-- ============ 第二幕 · 写灯语 ============ -->
+<div class="page" id="write-page">
+  <div class="water"><div class="wave w1"></div><div class="wave w2"></div></div>
+  <div class="write-card">
+    <h2>写 灯 语</h2>
+    <div class="field">
+      <label>这一盏，点给谁</label>
+      <input id="inp-to" type="text" maxlength="12" placeholder="想称呼 TA，比如：外婆" autocomplete="off">
+    </div>
+    <div class="field">
+      <label>想说的一句话 <span class="count" id="msg-count">0/60</span></label>
+      <input id="inp-msg" type="text" maxlength="60" placeholder="一直想说的那句话" autocomplete="off">
+    </div>
+    <p class="write-hint">都可以留空。留空时，灯会替你说一声“平安”。<br>写下的每一个字，只保存在你自己的手机里。</p>
+    <div class="write-actions">
+      <div class="btn" id="btn-light" style="margin-top:0">点　亮</div>
+      <button class="link-btn" id="btn-back">回去</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 第三幕 · 水灯江面 ============ -->
+<div class="page" id="scene-page">
+  <div id="river">
+    <div class="water"><div class="wave w1"></div><div class="wave w2"></div><div class="wave w3"></div></div>
+    <div class="hint-top" id="river-hint">今夜江面 · 静</div>
+  </div>
+  <button id="sound-btn" title="音效开关">♪</button>
+  <div class="scene-actions">
+    <button class="ghost-btn" id="btn-again">再点一盏</button>
+    <button class="ghost-btn" id="btn-finish">合　掌</button>
+  </div>
+</div>
+
+<!-- ============ 收束幕 ============ -->
+<div id="finale">
+  <div class="f-main">灯在水上，人在心上。<br>记得，就是团圆。</div>
+  <div class="f-sub">中 元 · 平 安</div>
+  <div class="f-actions">
+    <button class="ghost-btn" id="btn-back-scene">再看看灯火</button>
+    <button class="ghost-btn" id="btn-share">送出这份安静</button>
+  </div>
+</div>
+
+<!-- ============ 文化小注 ============ -->
+<div class="modal" id="culture-modal">
+  <div class="modal-card">
+    <h3>为什么中元节是“记得的日子”</h3>
+    <p><b style="color:#ffb36b">道教</b>　七月十五为中元，地官赦罪，宽宥与悲悯同在。</p>
+    <p><b style="color:#ffb36b">佛教</b>　这一天是盂兰盆节，源自目连救母的故事——报答亲恩，不舍不弃。</p>
+    <p><b style="color:#ffb36b">民俗</b>　民间在七月半祭祖迎亲，请先人“回家吃顿饭”，说说这一年。</p>
+    <p style="margin-top:10px">所以它从来不是可怕的节日。放一盏河灯，为想念的人照一段路，也只是想说一句：<span style="color:#e8eef7">我们还记得。</span></p>
+    <button class="close" id="btn-culture-close">知道了</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+// ===================================================================
+//  一盏河灯 · 中元
+//  单文件、无框架、核心离线可用；灯语仅存本机 localStorage，绝不上传
+// ===================================================================
+
+// ---------- 埋点（无统计环境时静默） ----------
+function track(cat, act){ try{ if(window._hmt) _hmt.push(['_trackEvent', cat, act]); }catch(e){} }
+
+// ---------- 工具 ----------
+const $ = id => document.getElementById(id);
+function goTo(pageId){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  $(pageId).classList.add('active');
+}
+
+// ---------- 音效（Web Audio 程序化合成，音量极轻） ----------
+const Sound = (() => {
+  let ctx = null;
+  let enabled = true;
+  try{ enabled = localStorage.getItem('river_lantern_sound') !== 'off'; }catch(e){}
+  function get(){ if(!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); return ctx; }
+  function resume(){ try{ const c = get(); if(c.state === 'suspended') c.resume(); }catch(e){} }
+  function light(){
+    if(!enabled) return;
+    try{
+      const c = get(), t = c.currentTime;
+      // 双音风铃
+      [[528.25, 0], [792.11, 0.12]].forEach(([f, d]) => {
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.09, t + d);
+        g.gain.exponentialRampToValueAtTime(0.001, t + d + 1.4);
+        o.connect(g).connect(c.destination); o.start(t + d); o.stop(t + d + 1.5);
+      });
+      // 水声（带通滤波噪声）
+      const len = Math.floor(c.sampleRate * 0.5);
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const d = buf.getChannelData(0);
+      for(let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const ns = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+      bp.type = 'bandpass'; bp.frequency.value = 620; bp.Q.value = 0.6;
+      g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+      ns.buffer = buf; ns.connect(bp).connect(g).connect(c.destination); ns.start(t);
+    }catch(e){}
+  }
+  function tap(){
+    if(!enabled) return;
+    try{
+      const c = get(), t = c.currentTime;
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine'; o.frequency.value = 396;
+      g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.8);
+      o.connect(g).connect(c.destination); o.start(t); o.stop(t + 0.85);
+    }catch(e){}
+  }
+  return {
+    resume, light, tap,
+    toggle(){
+      enabled = !enabled;
+      try{ localStorage.setItem('river_lantern_sound', enabled ? 'on' : 'off'); }catch(e){}
+      return enabled;
+    },
+    get enabled(){ return enabled; }
+  };
+})();
+// 浏览器策略：AudioContext 在首个用户手势后 resume
+['touchstart', 'mousedown', 'keydown'].forEach(ev =>
+  window.addEventListener(ev, () => Sound.resume(), { once: true, passive: true }));
+
+// ---------- 灯语存储（仅本机） ----------
+const Store = {
+  KEY: 'river_lanterns_v1', MAX: 30,
+  load(){
+    try{
+      const raw = localStorage.getItem(this.KEY);
+      if(!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr.filter(x => x && typeof x === 'object') : [];
+    }catch(e){ return []; }
+  },
+  save(list){
+    try{ localStorage.setItem(this.KEY, JSON.stringify(list)); }catch(e){}
+  },
+  add(item){
+    const list = this.load();
+    list.push(item);
+    if(list.length > this.MAX) list.splice(0, list.length - this.MAX); // 超出移除最早
+    this.save(list);
+    return list;
+  }
+};
+
+// ---------- 泊位：30 个确定性散点（伪随机去重防重叠） ----------
+const SLOTS = [];
+for(let i = 0; i < 30; i++){
+  const fx = (i * 0.6180339887) % 1;      // 黄金比散布
+  const fy = (i * 0.3819660113) % 1;
+  SLOTS.push({
+    x: 0.10 + 0.80 * fx,
+    y: 0.26 + 0.40 * fy
+  });
+}
+function freeSlot(){
+  const used = new Set(Store.load().map(l => l.slot));
+  for(let i = 0; i < SLOTS.length; i++) if(!used.has(i)) return i;
+  return Math.floor(Math.random() * SLOTS.length); // 满了随机重叠一盏，无妨
+}
+
+// ---------- 河灯渲染 ----------
+const river = $('river');
+
+function lanternScale(y){ // y 越小越远越小
+  const t = Math.max(0, Math.min(1, (y - 0.26) / 0.40));
+  return 0.45 + 0.55 * t;
+}
+function paintLantern(el, x, y, s, hue){
+  el.style.left = (x * 100) + '%';
+  el.style.top  = (y * 100) + '%';
+  el.style.transform = 'translate(-50%,-88%) scale(' + s + ')';
+  el.style.zIndex = Math.round(10 + y * 100);
+  // 暖橙微差：色相 24~40
+  const h = hue != null ? hue : (24 + Math.random() * 16);
+  el.querySelector('.l-glow').style.background =
+    'radial-gradient(circle,hsla(' + h + ',100%,66%,.5),hsla(' + h + ',100%,66%,0) 65%)';
+  el.querySelector('.l-reflection').style.background =
+    'radial-gradient(ellipse,hsla(' + h + ',100%,66%,.35),hsla(' + h + ',100%,66%,0) 70%)';
+  el.style.animationDelay = (-Math.random() * 3).toFixed(2) + 's';
+  el.querySelector('.l-body').style.animationDelay = (-Math.random() * 3.6).toFixed(2) + 's';
+}
+
+function makeLantern(data, settled){
+  const el = document.createElement('div');
+  el.className = 'lantern';
+  el.innerHTML = '<div class="l-body"><div class="l-glow"></div><div class="l-base"></div><div class="l-flame"></div></div><div class="l-reflection"></div>';
+  el.dataset.idx = data.idx;
+  el.addEventListener('click', e => { e.stopPropagation(); showBubble(el, data); ripple(data.x, data.y, true); Sound.tap(); });
+  river.appendChild(el);
+  return el;
+}
+
+// 渲染已有灯（常驻）
+function renderExisting(){
+  river.querySelectorAll('.lantern').forEach(el => el.remove());
+  const list = Store.load();
+  list.forEach((d, i) => {
+    const slot = SLOTS[d.slot % SLOTS.length];
+    const el = makeLantern({ to: d.to, msg: d.msg, x: slot.x, y: slot.y, idx: i });
+    paintLantern(el, slot.x, slot.y, lanternScale(slot.y), d.hue);
+  });
+  updateHint(list.length);
+}
+function updateHint(n){
+  $('river-hint').textContent = n === 0 ? '今夜江面 · 静' :
+    (n === 1 ? '今夜江面 · 一盏灯' : '今夜江面 · ' + n + ' 盏灯');
+}
+
+// 波纹
+function ripple(x, y, small){
+  const r = document.createElement('div');
+  r.className = 'ripple';
+  r.style.left = (x * 100) + '%';
+  r.style.top = (y * 100) + '%';
+  if(small) r.style.animationDuration = '1s';
+  river.appendChild(r);
+  setTimeout(() => r.remove(), 1600);
+}
+
+// 灯语气泡
+let bubbleTimer = null;
+function showBubble(lanternEl, data){
+  if(bubbleTimer){ clearTimeout(bubbleTimer); }
+  document.querySelectorAll('.bubble').forEach(b => b.remove());
+  const rect = river.getBoundingClientRect();
+  const lr = lanternEl.getBoundingClientRect();
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  b.innerHTML = '<div class="b-to">给 ' + escapeHtml(data.to || '想念的人') + '</div>' +
+                '<div class="b-msg">' + escapeHtml(data.msg || '平安') + '</div>';
+  b.style.left = Math.max(90, Math.min(rect.width - 90, lr.left + lr.width / 2 - rect.left)) + 'px';
+  b.style.top = (lr.top - rect.top) + 'px';
+  river.appendChild(b);
+  bubbleTimer = setTimeout(() => b.remove(), 2900);
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ---------- 点灯（含漂流动画） ----------
+let lighting = false;
+function lightLantern(to, msg){
+  if(lighting) return;
+  lighting = true;
+  track('lantern', 'light');
+
+  const slotIdx = freeSlot();
+  const slot = SLOTS[slotIdx];
+  const hue = Math.round(24 + Math.random() * 16);
+  const data = { to: to || '', msg: msg || '', t: Date.now(), x: slot.x, y: slot.y, hue: hue, slot: slotIdx };
+  Store.add(data);
+
+  // 从近处亮起
+  const startX = 0.5, startY = 0.90;
+  const el = makeLantern({ to: data.to, msg: data.msg, x: startX, y: startY });
+  el.classList.add('blooming');
+  paintLantern(el, startX, startY, 1.12, hue);
+  ripple(startX, startY);
+  Sound.light();
+
+  // 0.9s 后漂向泊位
+  setTimeout(() => {
+    el.classList.add('drifting');
+    el.classList.remove('blooming');
+    paintLantern(el, slot.x, slot.y, lanternScale(slot.y), hue);
+    ripple(slot.x, slot.y, true);
+    setTimeout(() => {
+      el.classList.remove('drifting');
+      lighting = false;
+      renderExisting(); // 归位重绘，保持数据一致
+    }, 4300);
+  }, 900);
+}
+
+// ---------- 交互绑定 ----------
+$('btn-start').addEventListener('click', () => { track('nav', 'start'); goTo('write-page'); });
+$('btn-culture').addEventListener('click', () => { track('culture', 'open'); $('culture-modal').classList.add('show'); });
+$('btn-culture-close').addEventListener('click', () => $('culture-modal').classList.remove('show'));
+
+$('btn-back').addEventListener('click', () => goTo('intro-page'));
+
+$('inp-msg').addEventListener('input', e => { $('msg-count').textContent = e.target.value.length + '/60'; });
+[$('inp-to'), $('inp-msg')].forEach(inp => {
+  inp.addEventListener('focus', () => setTimeout(() => inp.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300));
+  inp.addEventListener('keydown', e => { if(e.key === 'Enter') $('btn-light').click(); });
+});
+
+$('btn-light').addEventListener('click', () => {
+  const to = $('inp-to').value.trim();
+  const msg = $('inp-msg').value.trim();
+  goTo('scene-page');
+  lightLantern(to, msg);
+  $('inp-to').value = ''; $('inp-msg').value = ''; $('msg-count').textContent = '0/60';
+});
+
+$('btn-again').addEventListener('click', () => { track('nav', 'again'); goTo('write-page'); });
+$('btn-finish').addEventListener('click', () => { track('nav', 'finale'); $('finale').classList.add('show'); });
+$('btn-back-scene').addEventListener('click', () => $('finale').classList.remove('show'));
+
+$('btn-share').addEventListener('click', () => {
+  const url = location.href;
+  const done = () => {
+    const b = $('btn-share');
+    const old = b.textContent;
+    b.textContent = '已复制，去分享';
+    setTimeout(() => b.textContent = old, 2000);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
+  } else fallbackCopy(url, done);
+});
+function fallbackCopy(text, cb){
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove(); cb();
+  }catch(e){}
+}
+
+$('sound-btn').addEventListener('click', () => {
+  const on = Sound.toggle();
+  $('sound-btn').classList.toggle('off', !on);
+});
+
+// ---------- 启动 ----------
+if(!Sound.enabled) $('sound-btn').classList.add('off');
+renderExisting();
+</script>
+</body>
+</html>

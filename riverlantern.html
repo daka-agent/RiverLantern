@@ -27,6 +27,7 @@ var _hmt = _hmt || [];
 /* ================= 基础 ================= */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
+:root{--font-kai:"Kaiti SC","STKaiti","KaiTi","FZKai-Z03S","STSong","SimSun","Songti SC",serif}
 body{
   width:100vw;height:100vh;
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
@@ -62,9 +63,10 @@ input,textarea{user-select:text;-webkit-user-select:text}
 
 .intro-kicker{font-size:13px;letter-spacing:.42em;text-indent:.42em;color:#7d93b5;margin-bottom:14px}
 .intro-title{font-size:clamp(34px,9vw,52px);letter-spacing:.24em;text-indent:.24em;
-  color:#f3e2c8;font-weight:600;margin-bottom:26px;text-shadow:0 0 24px rgba(255,179,107,.25)}
+  color:#f3e2c8;font-weight:600;margin-bottom:26px;text-shadow:0 0 24px rgba(255,179,107,.25);
+  font-family:var(--font-kai);font-weight:500}
 .intro-text{font-size:clamp(15px,4vw,17px);line-height:2.1;color:#c9d6e8;max-width:82%;
-  font-family:"STSong","SimSun","Songti SC",serif}
+  font-family:var(--font-kai)}
 .intro-text .em{color:#ffb36b}
 
 .btn{display:inline-block;border:1px solid rgba(255,179,107,.55);background:rgba(255,179,107,.09);
@@ -73,7 +75,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
   transition:background .25s,transform .25s}
 .btn:active{background:rgba(255,179,107,.22);transform:scale(.96)}
 
-.intro-note{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:11px;color:#5f7396;cursor:pointer}
+.intro-note{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:12px;color:#5f7396;cursor:pointer;font-family:var(--font-kai)}
 .intro-note u{text-decoration:none;border-bottom:1px dotted #5f7396}
 
 /* ================= 文化小注弹层 ================= */
@@ -96,12 +98,12 @@ input,textarea{user-select:text;-webkit-user-select:text}
   border:1px solid rgba(120,160,200,.2);border-radius:16px;padding:30px 26px 26px;
   backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .write-card h2{font-size:18px;color:#f3e2c8;letter-spacing:.3em;text-indent:.3em;
-  text-align:center;margin-bottom:24px;font-weight:600}
+  text-align:center;margin-bottom:24px;font-weight:600;font-family:var(--font-kai)}
 .field{margin-bottom:18px}
 .field label{display:block;font-size:12px;color:#7d93b5;letter-spacing:.12em;margin-bottom:8px}
 .field input{width:100%;background:rgba(10,20,36,.7);border:1px solid rgba(120,160,200,.28);
   border-radius:10px;color:#e8eef7;font-size:16px;padding:12px 14px;outline:none;
-  transition:border-color .25s}
+  transition:border-color .25s;font-family:var(--font-kai)}
 .field input:focus{border-color:rgba(255,179,107,.6)}
 .field input::placeholder{color:#546a8c}
 .field .count{float:right;color:#546a8c}
@@ -167,7 +169,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .bubble{position:absolute;z-index:40;transform:translate(-50%,-120%);pointer-events:none;
   background:rgba(13,26,45,.92);border:1px solid rgba(255,179,107,.35);
   border-radius:12px;padding:10px 16px;max-width:74vw;text-align:center;
-  font-family:"STSong","SimSun","Songti SC",serif;
+  font-family:var(--font-kai);
   animation:bub 2.8s ease both}
 .bubble .b-to{font-size:13px;color:#ffb36b;letter-spacing:.1em;margin-bottom:3px}
 .bubble .b-msg{font-size:14px;color:#e8eef7;line-height:1.7}
@@ -185,7 +187,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
   flex-direction:column;text-align:center;background:rgba(5,10,20,.9);
   backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 #finale.show{display:flex;animation:fadeIn 1.2s ease both}
-#finale .f-main{font-family:"STSong","SimSun","Songti SC",serif;
+#finale .f-main{font-family:var(--font-kai);
   font-size:clamp(19px,5.4vw,25px);line-height:2.3;color:#f3e2c8;letter-spacing:.14em;
   animation:pageIn 1.6s .4s ease both}
 #finale .f-sub{margin-top:26px;font-size:12px;letter-spacing:.5em;text-indent:.5em;color:#5f7396;
